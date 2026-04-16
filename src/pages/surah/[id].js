@@ -104,8 +104,8 @@ export default function SurahDetails({ surah, ayahs }) {
                                 setSettings({ ...settings, arabicFont: e.target.value })
                             }
                         >
-                            <option value="font-serif">Serif</option>
-                            <option value="font-sans">Sans</option>
+                            <option value="amiri">Amiri</option>
+                            <option value="noto">Noto Naskh</option>
                         </select>
 
                         <label className="mb-2 block text-sm font-medium">
@@ -163,10 +163,13 @@ export default function SurahDetails({ surah, ayahs }) {
                             {filteredAyahs.map((ayah) => (
                                 <div key={ayah.numberInSurah} className="rounded-xl bg-white p-5 shadow">
                                     <p
-                                        className={`mb-4 text-right leading-loose ${settings.arabicFont}`}
+                                        className={`mb-4 text-right leading-loose`}
                                         style={{
                                             fontSize: `${settings.arabicSize}px`,
-                                            fontFamily: "Amiri, serif",
+                                            fontFamily:
+                                                settings.arabicFont === "noto"
+                                                    ? "'Noto Naskh Arabic', serif"
+                                                    : "'Amiri', serif",
                                         }}
                                     >
                                         {ayah.arabic}
