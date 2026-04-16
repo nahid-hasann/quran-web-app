@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
     return {
         paths,
-        fallback: false,
+        fallback: "blocking",
     };
 }
 
@@ -51,7 +51,7 @@ export async function getStaticProps({ params }) {
     } catch (error) {
         return { notFound: true };
     }
-  }
+}
 export default function SurahDetails({ surah, ayahs }) {
     const [search, setSearch] = useState("");
     const [settings, setSettings] = useState({
