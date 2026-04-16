@@ -81,7 +81,7 @@ export default function SurahDetails({ surah, ayahs }) {
         <div className="min-h-screen bg-gray-100">
             <div className="mx-auto max-w-6xl p-6">
                 <div className="mb-4 flex items-center justify-between">
-                    <Link href="/" className="rounded bg-black px-4 py-2 text-white">
+                    <Link href="/" className="rounded bg-black px-4 py-2 !text-white">
                         Back
                     </Link>
                     <h1 className="text-center text-2xl font-bold">
@@ -164,7 +164,10 @@ export default function SurahDetails({ surah, ayahs }) {
                                 <div key={ayah.numberInSurah} className="rounded-xl bg-white p-5 shadow">
                                     <p
                                         className={`mb-4 text-right leading-loose ${settings.arabicFont}`}
-                                        style={{ fontSize: `${settings.arabicSize}px` }}
+                                        style={{
+                                            fontSize: `${settings.arabicSize}px`,
+                                            fontFamily: "Amiri, serif",
+                                        }}
                                     >
                                         {ayah.arabic}
                                     </p>
